@@ -151,6 +151,9 @@ body.is-admin .admin-bar{display:flex}
 .snd svg{width:22px;height:22px}
 .snd .off{display:none}.snd.muted .off{display:block}.snd.muted .vol{display:none}
 @media (min-width:641px){.snd{top:calc(126px + var(--safe-t));left:clamp(14px,3vw,34px)}}
+.moe{position:absolute;left:clamp(14px,3vw,34px);top:calc(14px + var(--safe-t));width:clamp(84px,10vw,120px);height:auto;pointer-events:none}
+@media (min-width:641px){.stat{margin-top:clamp(74px,8.5vw,104px)}.snd{top:calc(212px + var(--safe-t))!important}}
+@media (max-width:640px){.snd{top:calc(96px + var(--safe-t))}}
 @media (max-width:640px){
   .top{flex-direction:column;align-items:stretch;padding-bottom:34px;background:linear-gradient(180deg,#0b3532 0%,#0b3532 72%,rgba(11,53,50,0) 100%)}
   .brand h1{margin-top:2px}
@@ -170,6 +173,7 @@ body.is-admin .admin-bar{display:flex}
 <div id="loader"><div class="box"><img src="assets/yamal-white.svg" alt="يامال العز"><img class="sch" src="assets/school-logo-light.svg" alt=""><div class="ldname" id="ldName">الابتدائية الثانية بالخبراء</div><div class="bar"><i></i></div></div></div>
 
 <header class="top">
+  <img class="moe" src="assets/moe-white.svg" alt="وزارة التعليم">
   <div class="brand">
     <div class="logos">
       <img class="e" src="assets/eatizaz-white.svg" alt="اعتزاز">
@@ -296,6 +300,6 @@ body.is-admin .admin-bar{display:flex}
 
 <script src="vendor/gsap.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
