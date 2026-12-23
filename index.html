@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0e3d39">
+<title>رسالة إلى بطل | يامال العز</title>
+<meta name="description" content="جدار شكر ثلاثي الأبعاد تكتب فيه طالبات ومنسوبات المدرسة رسائل لأبطال الوطن ضمن حملة يامال العز.">
+<link rel="icon" href="assets/yamal-green.svg">
+<link rel="preload" href="fonts/tajawal-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/aref-ruqaa-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(fonts/tajawal-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(fonts/tajawal-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(fonts/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(fonts/tajawal-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url(fonts/tajawal-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url(fonts/tajawal-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Tajawal";font-weight:800;font-display:swap;src:url(fonts/tajawal-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-weight:800;font-display:swap;src:url(fonts/tajawal-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Aref Ruqaa";font-weight:400;font-display:swap;src:url(fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Aref Ruqaa";font-weight:400;font-display:swap;src:url(fonts/aref-ruqaa-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --deep:#0b3532; --dark:#14504a; --mid:#1d6a61; --green:#1fa65a; --green-2:#27c06a;
+  --cream:#fbf9f1; --paper-line:#dfe6df; --ink:#173f47; --muted:#6c8580;
+  --s-sand:#C9DBF0; --s-turq:#7A9EBC; --s-orange:#7A9EBC; --s-off:#F8F5EF; --s-dark:#16207F;
+  --radius:22px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:#fff;font-family:"Tajawal",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+svg.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+
+/* ===== شاشة التحميل ===== */
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1a5e56 0%,#0b3532 70%);transition:opacity .7s ease,visibility .7s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .box{display:flex;flex-direction:column;align-items:center;gap:22px}
+#loader img{width:min(320px,62vw);height:auto}
+#loader .ldname{margin-top:-6px;font-size:clamp(16px,4.4vw,20px);font-weight:700;color:#F8F5EF;text-align:center;max-width:80vw;line-height:1.5}
+#loader img.sch{width:min(150px,34vw);opacity:.9}
+#loader .bar{width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:40%;background:var(--green);border-radius:4px;animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(140%)}100%{transform:translateX(-260%)}}
+
+/* ===== الرأس ===== */
+.top{position:fixed;inset:0 0 auto 0;z-index:10;padding:calc(14px + var(--safe-t)) clamp(14px,3vw,34px) 40px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;background:linear-gradient(180deg,rgba(9,44,41,.92) 0%,rgba(9,44,41,.55) 55%,rgba(9,44,41,0) 100%)}
+.brand{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.brand .logos{display:flex;align-items:center;gap:14px}
+.brand .logos img.e{height:clamp(26px,3.6vw,38px);width:auto}
+.brand .logos .sep{width:1px;height:28px;background:rgba(255,255,255,.25)}
+.brand .logos img.y{height:clamp(24px,3.2vw,34px);width:auto}
+.brand h1{margin:6px 0 0;font-weight:800;font-size:clamp(24px,3.6vw,40px);line-height:1.15;letter-spacing:0}
+.brand h1 span{color:var(--green-2)}
+.brand p{margin:0;font-size:clamp(13px,1.5vw,16px);color:rgba(255,255,255,.72);font-weight:500}
+.stat{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 18px;border-radius:18px;background:rgba(10,50,46,.85);border:1px solid rgba(255,255,255,.14);min-width:96px}
+.stat b{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.stat small{font-size:13px;color:rgba(255,255,255,.7);font-weight:500;white-space:nowrap}
+.stat .pulse{width:8px;height:8px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 0 rgba(39,192,106,.6);animation:pl 2s infinite;margin-bottom:4px}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(39,192,106,0)}100%{box-shadow:0 0 0 0 rgba(39,192,106,0)}}
+
+/* ===== الأسفل ===== */
+.bottom{position:fixed;inset:auto 0 0 0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 16px calc(18px + var(--safe-b));pointer-events:none;background:linear-gradient(0deg,rgba(9,44,41,.9) 0%,rgba(9,44,41,.5) 55%,rgba(9,44,41,0) 100%)}
+.cta{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:17px 34px;background:var(--green);color:#fff;font-size:clamp(18px,2.2vw,22px);font-weight:800;box-shadow:0 14px 34px -10px rgba(31,166,90,.75),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .2s ease,background .2s}
+.cta:active{transform:scale(.96)}
+.cta:hover{background:var(--green-2)}
+.cta svg{width:24px;height:24px}
+.hint{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.7);transition:opacity .6s}
+.hint svg{animation:sw 2.2s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.school{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:8px;padding:7px 16px 7px 12px;border-radius:999px;background:var(--s-off);color:var(--s-dark);font-weight:800;font-size:clamp(14px,1.6vw,17px);box-shadow:0 8px 22px -10px rgba(0,0,0,.5);border-inline-start:5px solid var(--s-orange)}
+.school img{height:34px;width:auto}
+.credits{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;padding:8px 16px;border-radius:14px;background:rgba(248,245,239,.08);border:1px solid rgba(233,221,200,.22);font-size:13.5px;color:rgba(255,255,255,.82);font-weight:500;text-align:center}
+.credits b{color:var(--s-sand);font-weight:800}
+.credits .dot{width:5px;height:5px;border-radius:50%;background:var(--s-orange)}
+.tag{font-size:14px;color:rgba(255,255,255,.55);font-weight:500}
+.demo{pointer-events:auto;font-size:12px;color:#ffe9a8;background:rgba(0,0,0,.25);border:1px dashed rgba(255,233,168,.5);border-radius:10px;padding:4px 10px}
+
+/* ===== النوافذ ===== */
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;padding-bottom:calc(16px + var(--safe-b));visibility:hidden;pointer-events:none}
+.modal.open{visibility:visible;pointer-events:auto}
+.modal .veil{position:absolute;inset:0;background:rgba(5,28,26,.82);opacity:0}
+.paper{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);color:var(--ink);border-radius:18px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);border-top:12px solid var(--dark);-webkit-overflow-scrolling:touch}
+.paper::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:var(--green)}
+.paper .head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 6px}
+.paper .head .logos{display:flex;align-items:center;gap:10px}
+.paper .head .logos img{height:26px;width:auto}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,80,74,.08);color:var(--dark);display:grid;place-items:center}
+.x svg{width:22px;height:22px}
+.paper h2{margin:4px 0 0;text-align:center;font-size:30px;font-weight:800;color:var(--dark)}
+.paper h2::after{content:"";display:block;width:54px;height:4px;border-radius:3px;background:var(--green);margin:8px auto 0}
+.paper .body{padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:8px;color:var(--dark)}
+.field input,.field select{width:100%;height:52px;border-radius:14px;border:1.5px solid #d4ddd6;background:#fff;padding:0 16px;font-size:17px;color:var(--ink);outline:none;transition:border .2s}
+.field input:focus,.field select:focus,.lined:focus-within{border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #d4ddd6;background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.chip.ghost{border-style:dashed;color:var(--mid);font-weight:500}
+.lined{position:relative;border-radius:14px;border:1.5px solid #d4ddd6;background:#fffefa;background-image:repeating-linear-gradient(180deg,transparent 0 43px,var(--paper-line) 43px 44px);background-position:0 14px;transition:border .2s}
+.lined textarea{display:block;width:100%;min-height:196px;border:0;background:transparent;resize:none;outline:none;padding:12px 18px 30px;font-family:"Aref Ruqaa",serif;font-size:24px;line-height:44px;color:var(--ink)}
+.lined .count{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lined .count.warn{color:#c0392b}
+.err{min-height:22px;margin:-4px 0 0;color:#b3261e;font-size:14px;font-weight:600}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border:0;border-radius:16px;background:var(--dark);color:#fff;font-size:19px;font-weight:800;transition:transform .15s,background .2s}
+.send:active{transform:scale(.98)}
+.send[disabled]{opacity:.6}
+.send svg{width:22px;height:22px;transform:scaleX(-1)}
+.foot{display:flex;justify-content:space-between;padding:12px 24px;background:#eef2ee;font-size:14px;font-weight:700}
+.foot .h{color:var(--green)}
+.foot .a{color:var(--dark);direction:ltr}
+
+/* قارئ الرسالة */
+.reader .paper{width:min(520px,100%)}
+.reader .msg{font-family:"Aref Ruqaa",serif;font-size:clamp(22px,4.6vw,27px);line-height:48px;padding:6px 28px 10px;min-height:200px;white-space:pre-wrap;word-break:break-word;background-image:repeating-linear-gradient(180deg,transparent 0 47px,var(--paper-line) 47px 48px);color:var(--ink)}
+.reader .sig{padding:8px 28px 22px;font-family:"Aref Ruqaa",serif;font-size:20px;color:var(--mid)}
+.reader .paper{touch-action:pan-y}
+.reader .nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px}
+.reader .nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #d4ddd6;background:#fff;color:var(--dark);display:grid;place-items:center}
+.reader .nav button svg{width:24px;height:24px}
+.reader .nav button[disabled]{opacity:.3}
+.reader .nav span{font-weight:700;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.reader .swipe-hint{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 12px}
+.reader .slide{will-change:transform}
+.reader .admin-row{display:none;padding:0 24px 20px}
+body.is-admin .reader .admin-row{display:block}
+.danger{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:14px;border:1.5px solid #e8b4ae;background:#fff5f4;color:#b3261e;font-weight:800;font-size:16px}
+
+/* شكر بعد الإرسال */
+.toast{position:fixed;z-index:40;left:50%;top:calc(24px + var(--safe-t));transform:translate(-50%,-220%);display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:18px;background:var(--cream);color:var(--dark);font-weight:800;font-size:17px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
+.toast svg{color:var(--green);width:26px;height:26px;fill:rgba(31,166,90,.15)}
+
+/* لوحة المشرفة */
+.admin-bar{position:fixed;z-index:20;top:calc(12px + var(--safe-t));left:12px;display:none;gap:8px}
+body.is-admin .admin-bar{display:flex}
+.admin-bar button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:14px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:10px;max-height:58dvh;overflow:auto}
+.list .it{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1px solid #e1e7e2}
+.list .it p{margin:0;flex:1;font-size:15px;line-height:1.6}
+.list .it small{display:block;color:var(--muted);margin-top:4px}
+.list .it button{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #e8b4ae;background:#fff5f4;color:#b3261e;display:grid;place-items:center}
+
+.snd{position:fixed;z-index:12;left:16px;top:calc(16px + var(--safe-t));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,50,46,.85);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.snd.on{opacity:1;pointer-events:auto}
+.snd svg{width:22px;height:22px}
+.snd .off{display:none}.snd.muted .off{display:block}.snd.muted .vol{display:none}
+@media (min-width:641px){.snd{top:calc(126px + var(--safe-t));left:clamp(14px,3vw,34px)}}
+@media (max-width:640px){
+  .top{flex-direction:column;align-items:stretch;padding-bottom:34px;background:linear-gradient(180deg,#0b3532 0%,#0b3532 72%,rgba(11,53,50,0) 100%)}
+  .brand h1{margin-top:2px}
+  .stat{flex-direction:row;align-self:flex-start;gap:8px;padding:8px 14px;min-width:0}
+  .stat .pulse{margin:0}
+  .stat b{font-size:22px}
+  .row{grid-template-columns:1fr}
+  .cta{padding:16px 28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-label="جدار رسائل الشكر لأبطال الوطن" tabindex="0"></canvas>
+
+<div id="loader"><div class="box"><img src="assets/yamal-white.svg" alt="يامال العز"><img class="sch" src="assets/school-logo-light.svg" alt=""><div class="ldname" id="ldName">الابتدائية الثانية بالخبراء</div><div class="bar"><i></i></div></div></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logos">
+      <img class="e" src="assets/eatizaz-white.svg" alt="اعتزاز">
+      <span class="sep"></span>
+      <img class="y" src="assets/yamal-white.svg" alt="يامال العز">
+    </div>
+    <div class="school"><img id="schoolLogo" src="assets/school-emblem.svg" alt="شعار الابتدائية الثانية بالخبراء"><span id="schoolName"></span></div>
+    <h1>رسالة إلى <span>بطل</span></h1>
+    <p id="tagline"></p>
+  </div>
+  <div class="stat" aria-live="polite"><span class="pulse"></span><b id="count">0</b><small>رسالة شكر</small></div>
+</header>
+
+<button class="snd" id="snd" aria-label="كتم الصوت"><svg class="i vol" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><svg class="i off" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg></button>
+<audio id="theme" src="audio/theme.mp3?v=2" preload="auto" loop playsinline></audio>
+<div class="admin-bar">
+  <button id="btnList"><svg class="i" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>إدارة الرسائل</button>
+  <button id="btnCsv">تصدير</button>
+  <button id="btnOut"><svg class="i" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>خروج</button>
+</div>
+
+<footer class="bottom">
+  <button class="cta" id="btnWrite">
+    <svg class="i" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+    اكتبي رسالتك لبطل
+  </button>
+  <div class="hint" id="hint"><svg class="i" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>اسحبي للتجول · المسي أي رسالة لقراءتها</div>
+  <div class="tag"><span>#يامال_العز</span> · <span dir="ltr">@EatizazSA</span></div>
+  <div class="credits" id="credits"></div>
+  <div class="demo" id="demo" hidden>وضع التجربة — أضيفي إعدادات Firebase في config.js لحفظ الرسائل</div>
+</footer>
+
+<!-- نافذة الكتابة -->
+<div class="modal" id="mWrite" role="dialog" aria-modal="true" aria-labelledby="tWrite">
+  <div class="veil" data-close></div>
+  <form class="paper" id="form" novalidate autocomplete="off">
+    <div class="head">
+      <div class="logos"><img src="assets/eatizaz-green.svg" alt="اعتزاز"><img src="assets/yamal-green.svg" alt="يامال العز"></div>
+      <button type="button" class="x" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <h2 id="tWrite">رسالة إلى بطل</h2>
+    <div class="body">
+      <div class="field">
+        <label>أنا</label>
+        <div class="chips" id="roles">
+          <button type="button" class="chip" aria-pressed="true" data-role="طالبة">طالبة</button>
+          <button type="button" class="chip" aria-pressed="false" data-role="معلمة">معلمة</button>
+          <button type="button" class="chip" aria-pressed="false" data-role="إدارية">إدارية</button>
+          <button type="button" class="chip" aria-pressed="false" data-role="ولي أمر">ولي أمر</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fName">الاسم الأول</label><input id="fName" maxlength="20" placeholder="مثال: نورة" enterkeyhint="next"></div>
+        <div class="field" id="gradeWrap"><label for="fGrade">الصف</label><select id="fGrade"></select></div>
+      </div>
+      <div class="field">
+        <label for="fText">رسالتك</label>
+        <div class="chips" style="margin-bottom:10px">
+          <button type="button" class="chip ghost" data-start="إلى بطل الوطن..&#10;">إلى بطل الوطن..</button>
+          <button type="button" class="chip ghost" data-start="إلى أسرة البطل..&#10;">إلى أسرة البطل..</button>
+        </div>
+        <div class="lined">
+          <textarea id="fText" maxlength="300" placeholder="اكتبي شكرك وامتنانك بكلماتك…"></textarea>
+          <span class="count" id="cnt">0 / 300</span>
+        </div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="send" id="btnSend" type="submit">
+        <svg class="i" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>
+        أرسلي رسالتك إلى الجدار
+      </button>
+    </div>
+    <div class="foot"><span class="h">#يامال_العز</span><span class="a">@EatizazSA</span></div>
+  </form>
+</div>
+
+<!-- نافذة القراءة -->
+<div class="modal reader" id="mRead" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="paper">
+    <div class="head">
+      <div class="logos"><img src="assets/eatizaz-green.svg" alt="اعتزاز"><img src="assets/yamal-green.svg" alt="يامال العز"></div>
+      <button type="button" class="x" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <h2>رسالة إلى بطل</h2>
+    <div class="msg" id="rText"></div>
+    <div class="sig" id="rSig"></div>
+    <div class="nav">
+      <button type="button" id="rPrev" aria-label="الرسالة السابقة"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <span id="rPos"></span>
+      <button type="button" id="rNext" aria-label="الرسالة التالية"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    </div>
+    <div class="swipe-hint" id="rHint">اسحبي يمينًا أو يسارًا للتنقل بين الرسائل</div>
+    <div class="admin-row"><button class="danger" id="btnDel"><svg class="i" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>حذف هذه الرسالة</button></div>
+    <div class="foot"><span class="h">#يامال_العز</span><span class="a">@EatizazSA</span></div>
+  </div>
+</div>
+
+<!-- دخول المشرفة -->
+<div class="modal" id="mLogin" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <form class="paper" id="loginForm">
+    <div class="head"><div class="logos"><img src="assets/yamal-green.svg" alt="يامال العز"></div><button type="button" class="x" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <h2>دخول المشرفة</h2>
+    <div class="body">
+      <div class="field"><label for="lEmail">البريد</label><input id="lEmail" type="email" dir="ltr" autocomplete="username"></div>
+      <div class="field"><label for="lPass">كلمة المرور</label><input id="lPass" type="password" dir="ltr" autocomplete="current-password"></div>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="send" type="submit">دخول</button>
+    </div>
+  </form>
+</div>
+
+<!-- قائمة المشرفة -->
+<div class="modal" id="mList" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="paper">
+    <div class="head"><strong style="font-size:20px;color:var(--dark)">كل الرسائل (<span id="lc">0</span>)</strong><button type="button" class="x" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="body"><div class="list" id="list"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg class="i" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span id="toastText">وصلت رسالتك إلى جدار الأبطال</span></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
