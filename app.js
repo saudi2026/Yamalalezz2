@@ -154,7 +154,7 @@ const sigOf = (m) => `${m.name} — ${m.role === 'طالبة' ? (m.grade || 'ط�
 
 function makeTex(canvas) {
   const t = new THREE.CanvasTexture(canvas);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MOBILE ? 1 : 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }
 
@@ -488,7 +488,7 @@ function intro() {
   cards.forEach((c, i) => { const s = slotOf(i); gsap.to(c.st, { a: s.a, y: s.y, r: R, s: 1, duration: 1.8 * d, ease: 'expo.out', delay: (0.4 + i * 0.035) * d }); });
   ghosts.forEach((g, k) => gsap.to(g.st, { r: R, duration: 1.4 * d, ease: 'expo.out', delay: (0.9 + k * 0.03) * d }));
   setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
-  setTimeout(() => { Object.assign(fps, { on: true, n: 0, t: 0 }); }, 3000);
+  setTimeout(() => { Object.assign(fps, { on: true, n: 0, t: 0, low: 0 }); }, 5000);
 }
 
 function flyIn(c) {
@@ -632,12 +632,18 @@ function loop() {
   camera.lookAt(lookAt);
   renderer.render(scene, camera);
   // قياس السرعة: إن كان الجهاز بطيئًا نخفض الجودة تلقائيًا
+  // قياس مستمر: إن تقطّعت الحركة نخفف تدريجيًا (الجزيئات أولًا ثم الدقة قليلًا)
   if (fps.on) { fps.n++; fps.t += dt;
-    if (fps.t > 4) { const avg = fps.n / fps.t; fps.on = false;
-      if (avg < 40) dust.visible = false;   // الجودة ثابتة؛ نخفي الجزيئات فقط في الأجهزة البطيئة فعلًا
-    } }
+    if (fps.t > 3) { const avg = fps.n / fps.t; fps.n = 0; fps.t = 0;
+      fps.low = avg < 42 ? fps.low + 1 : 0;
+      if (fps.low >= 2) { fps.low = 0;
+        if (dust.visible) dust.visible = false;
+        else if (quality > 1.2) { quality = 1.2; resize(); }
+        else if (quality > 1) { quality = 1; resize(); }
+        else fps.on = false;
+      } } }
 }
-const fps = { on: false, n: 0, t: 0 };
+const fps = { on: false, n: 0, t: 0, low: 0 };
 
 // =====================================================
 //  النوافذ
